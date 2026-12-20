@@ -1,0 +1,19 @@
+{
+  "name": "computer-club-is",
+  "version": "1.0.0",
+  "description": "Information system for computer club",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/app.test.js",
+    "migrate": "node migrations/migrate.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mssql": "^10.0.2",
+    "msnodesqlv8": "^4.0.3"
+  }
+}
