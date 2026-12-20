@@ -5,11 +5,19 @@
 const express = require('express');
 const sql = require('mssql');
 const path = require('path');
+require('dotenv').config();
 
 // Конфигурация подключения к SQL Server
 const config = {
-    server: '(localdb)\\MSSQLLocalDB',
-    database: 'ComputerClub',
+    server: process.env.SERVER || '(localdb)\\MSSQLLocalDB',
+    database: process.env.DATABASE || 'ComputerClub',
+    authentication: {
+        type: 'default',
+        options: {
+            userName: process.env.DB_USER || 'sa',
+            password: process.env.DB_PASSWORD || ''
+        }
+    },
     options: {
         encrypt: false,
         trustServerCertificate: true
@@ -38,16 +46,16 @@ app.post('/api/login', async (req, res) => {
             });
         }
 
-        const hashedPassword = hashPassword(password);
+        const passwordPlain = password; // Для простоты - пароль без хэширования
 
         const pool = await sql.connect(config);
         const result = await pool.request()
             .input('login', sql.NVarChar, login)
-            .input('passwordHash', sql.NVarChar, hashedPassword)
+            .input('password', sql.NVarChar, passwordPlain)
             .query`
                 SELECT user_id, login, full_name, role
                 FROM Users
-                WHERE login = @login AND password_hash = @passwordHash
+                WHERE login = @login AND password_hash = @password
             `;
 
         sql.close();
@@ -464,13 +472,6 @@ app.post('/api/tariffs', async (req, res) => {
         });
     }
 });
-
-// Хэширование пароля (простое для тестов)
-function hashPassword(password) {
-    // Это простое хэширование - в продакшене используй bcrypt
-    const crypto = require('crypto');
-    return crypto.createHash('sha256').update(password).digest('hex');
-}
 
 // Запуск сервера
 app.listen(PORT, () => {

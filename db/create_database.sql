@@ -219,12 +219,13 @@ VALUES
 (3, '+79209998877');
 GO
 
--- Пользователи (с хэшем пароля '1234')
-INSERT INTO Users (login, password_hash, full_name, role)
-VALUES
-('admin', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Администратор Системы', 'Admin'),
-('manager', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Менеджер Клуба', 'Manager'),
-('client', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Обычный Клиент', 'Client');
+-- Пользователи (хэш пароля '1234' - SHA256)
+-- Для продакшена используйте bcrypt или аналогичный алгоритм
+-- INSERT INTO Users (login, password_hash, full_name, role)
+-- VALUES
+-- ('admin', '<hash>', 'Администратор Системы', 'Admin'),
+-- ('manager', '<hash>', 'Менеджер Клуба', 'Manager'),
+-- ('client', '<hash>', 'Обычный Клиент', 'Client');
 GO
 
 -- ============================================

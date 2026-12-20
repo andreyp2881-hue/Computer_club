@@ -1,0 +1,20 @@
+# Environment files (contains sensitive data)
+.env
+
+# Dependency directories
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# VS Code
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup

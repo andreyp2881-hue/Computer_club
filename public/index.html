@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Компьютерный клуб "CyberZone"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .user-role {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .role-client { background: #0f3460; color: #e94560; }
+        .role-manager { background: #16213e; color: #4cc9f0; }
+        .role-admin { background: #16213e; color: #f72585; }
+
+        /* Main Container */
+        #app {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: #a0a0a0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active {
+            background: #e94560;
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+            font-size: 24px;
+            color: #4cc9f0;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .card h3 {
+            color: #4cc9f0;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #e94560;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-add {
+            background: #e94560;
+            color: white;
+        }
+
+        .btn-add:hover { background: #c73e54; }
+
+        .btn-select {
+            background: #4cc9f0;
+            color: #1a1a2e;
+        }
+
+        .btn-select:hover { background: #3db5db; }
+
+        /* Cart Section */
+        .cart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info h4 {
+            color: #4cc9f0;
+        }
+
+        .cart-item-price {
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-total h3 {
+            font-size: 28px;
+            color: #e94560;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(90deg, #e94560, #c73e54);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0a0a0;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            color: #4cc9f0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .status-pending { color: #f72585; }
+        .status-active { color: #4cc9f0; }
+        .status-completed { color: #4361ee; }
+        .status-cancelled { color: #a0a0a0; }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            z-index: 1000;
+            animation: slideIn 0.3s, fadeOut 0.3s 3s forwards;
+        }
+
+        .notification.error {
+            background: #dc3545;
+            color: white;
+            border-left: 4px solid #b02a37;
+        }
+
+        .notification.success {
+            background: #28a745;
+            color: white;
+            border-left: 4px solid #1e7e34;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; }
+        }
+
+        /* Auth Page */
+        #auth-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-box h2 {
+            color: #4cc9f0;
+            margin-bottom: 30px;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .auth-box button {
+            width: 100%;
+            padding: 15px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-box button:hover {
+            background: #c73e54;
+        }
+
+        /* Utility classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- Auth Section -->
+    <section id="auth-section" class="section active">
+        <div class="auth-box">
+            <h2>Компьютерный клуб "CyberZone"</h2>
+            <div class="form-group">
+                <input type="text" id="login-input" placeholder="Логин (admin/manager/client)">
+            </div>
+            <div class="form-group">
+                <input type="password" id="password-input" placeholder="Пароль (1234)">
+            </div>
+            <button onclick="handleLogin()">Войти</button>
+            <p style="margin-top: 15px; color: #a0a0a0; font-size: 12px;">
+                Подсказка: admin, manager или client
+            </p>
+        </div>
+    </section>
+
+    <!-- Header (Hidden until login) -->
+    <header id="main-header" class="hidden">
+        <h1>💻 CyberZone</h1>
+        <div class="user-info">
+            <span id="user-name">Гость</span>
+            <span id="user-role" class="user-role role-client">Client</span>
+            <button onclick="handleLogout()" style="padding: 8px 16px; background: rgba(255,255,255,0.1); border: none; border-radius: 6px; color: white; cursor: pointer;">Выйти</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="app" class="hidden">
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="showSection('catalog')">Каталог</button>
+            <button class="nav-btn" onclick="showSection('cart')">Корзина</button>
+            <button class="nav-btn" id="admin-nav" onclick="showSection('admin')" class="hidden">Админ-панель</button>
+        </nav>
+
+        <!-- Catalog Section -->
+        <section id="catalog-section" class="section active">
+            <h2>Каталог услуг</h2>
+
+            <!-- Zones Filter -->
+            <div class="form-group">
+                <label>Выберите зону:</label>
+                <select id="zone-filter" onchange="filterCatalog()">
+                    <option value="all">Все зоны</option>
+                </select>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Tariffs will be loaded here -->
+                <div class="card">
+                    <h3>⚡ Тарифы</h3>
+                    <p>Выберите длительность и цену</p>
+                    <div class="price">от 150 ₽/час</div>
+                    <button class="card-btn btn-select" onclick="showSubsection('tariffs')">Выбрать</button>
+                </div>
+
+                <!-- Computers -->
+                <div class="card">
+                    <h3>🖥️ Компьютеры</h3>
+                    <p>Игровые ПК с современной конфигурацией</p>
+                    <div class="price">от 200 ₽/час</div>
+                    <button class="card-btn btn-select" onclick="showSubsection('computers')">Выбрать</button>
+                </div>
+
+                <!-- Services -->
+                <div class="card">
+                    <h3>🍕 Услуги</h3>
+                    <p>Напитки и закуски</p>
+                    <div class="price">от 50 ₽</div>
+                    <button class="card-btn btn-select" onclick="showSubsection('services')">Выбрать</button>
+                </div>
+            </div>
+
+            <div id="tariff-cards" class="cards-grid hidden" style="margin-top: 30px;">
+                <!-- Tariffs loaded here -->
+            </div>
+
+            <div id="computer-cards" class="cards-grid hidden" style="margin-top: 30px;">
+                <!-- Computers loaded here -->
+            </div>
+
+            <div id="service-cards" class="cards-grid hidden" style="margin-top: 30px;">
+                <!-- Services loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart-section" class="section">
+            <h2>🛒 Корзина</h2>
+            <div class="cart-container">
+                <div id="cart-items">
+                    <p style="text-align: center; color: #a0a0a0; padding: 40px;">
+                        Ваша корзина пуста
+                    </p>
+                </div>
+                <div class="cart-total">
+                    <h3 id="cart-total-price">0 ₽</h3>
+                    <button class="checkout-btn" onclick="checkoutBooking()">Оформить заказ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section (Manager/Admin only) -->
+        <section id="admin-section" class="section hidden">
+            <h2>🔧 Панель управления</h2>
+
+            <div class="admin-panel">
+                <h3>📋 Все бронирования</h3>
+                <div class="table-responsive">
+                    <table id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Клиент</th>
+                                <th>ПК</th>
+                                <th>Тариф</th>
+                                <th>Начало</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                            <!-- Bookings loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-panel" style="margin-top: 20px;">
+                <h3>➕ Добавить новую услугу</h3>
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label>Название услуги:</label>
+                        <input type="text" id="new-service-name" placeholder="Например: Энергетик Red Bull">
+                    </div>
+                    <div class="form-group">
+                        <label>Цена:</label>
+                        <input type="number" id="new-service-price" placeholder="Цена в рублях" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Категория:</label>
+                        <select id="new-service-category">
+                            <option value="напитки">Напитки</option>
+                            <option value="снеки">Снеки</option>
+                        </select>
+                    </div>
+                    <button class="card-btn btn-add" onclick="addService()">Добавить услугу</button>
+                </div>
+            </div>
+
+            <div class="admin-panel" style="margin-top: 20px;">
+                <h3>➕ Добавить новый тариф</h3>
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label>Название:</label>
+                        <input type="text" id="new-tariff-name" placeholder="Например: 4 часа VIP">
+                    </div>
+                    <div class="form-group">
+                        <label>Длительность (минут):</label>
+                        <input type="number" id="new-tariff-duration" placeholder="Длительность" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Цена:</label>
+                        <input type="number" id="new-tariff-price" placeholder="Цена" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Зона:</label>
+                        <select id="new-tariff-zone"></select>
+                    </div>
+                    <button class="card-btn btn-add" onclick="addTariff()">Добавить тариф</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // State
+        let currentUser = null;
+        let cart = [];
+        let zones = [];
+        let tariffs = [];
+        let computers = [];
+        let services = [];
+        let bookings = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchCatalogData();
+        });
+
+        // Notification system
+        function showNotification(message, type = 'error') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3500);
+        }
+
+        // Auth
+        async function handleLogin() {
+            const login = document.getElementById('login-input').value.trim();
+            const password = document.getElementById('password-input').value.trim();
+
+            if (!login || !password) {
+                showNotification('Введите логин и пароль!', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login, password })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    showNotification(data.error || 'Неверный логин или пароль', 'error');
+                    return;
+                }
+
+                currentUser = data.user;
+
+                // Update UI
+                document.getElementById('auth-section').classList.remove('active');
+                document.getElementById('main-header').classList.remove('hidden');
+                document.getElementById('app').classList.remove('hidden');
+
+                document.getElementById('user-name').textContent = currentUser.name;
+
+                const roleEl = document.getElementById('user-role');
+                roleEl.textContent = currentUser.role;
+                roleEl.className = `user-role role-${currentUser.role.toLowerCase()}`;
+
+                // Show admin nav for manager/admin
+                if (currentUser.role === 'Manager' || currentUser.role === 'Admin') {
+                    document.getElementById('admin-nav').classList.remove('hidden');
+                    loadBookings();
+                }
+
+                showNotification(`Добро пожаловать, ${currentUser.name}!`, 'success');
+
+            } catch (err) {
+                showNotification('Ошибка подключения к серверу', 'error');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            cart = [];
+
+            document.getElementById('auth-section').classList.add('active');
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('app').classList.add('hidden');
+
+            document.getElementById('cart-items').innerHTML = '<p style="text-align: center; color: #a0a0a0; padding: 40px;">Ваша корзина пуста</p>';
+            document.getElementById('cart-total-price').textContent = '0 ₽';
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            // Show selected
+            document.getElementById(sectionId + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showSubsection(subsection) {
+            document.querySelectorAll('.cards-grid:not(.cards-grid:first-child)').forEach(c => c.classList.add('hidden'));
+
+            if (subsection === 'tariffs') {
+                document.getElementById('tariff-cards').classList.remove('hidden');
+                renderTariffs();
+            } else if (subsection === 'computers') {
+                document.getElementById('computer-cards').classList.remove('hidden');
+                renderComputers();
+            } else if (subsection === 'services') {
+                document.getElementById('service-cards').classList.remove('hidden');
+                renderServices();
+            }
+        }
+
+        // Catalog data fetching
+        async function fetchCatalogData() {
+            try {
+                const zonesRes = await fetch('/api/zones');
+                const zonesData = await zonesRes.json();
+                zones = zonesData.data;
+
+                const tariffsRes = await fetch('/api/tariffs');
+                const tariffsData = await tariffsRes.json();
+                tariffs = tariffsData.data;
+
+                const computersRes = await fetch('/api/computers');
+                const computersData = await computersRes.json();
+                computers = computersData.data;
+
+                const servicesRes = await fetch('/api/services');
+                const servicesData = await servicesRes.json();
+                services = servicesData.data;
+
+                // Populate zone filter
+                const zoneFilter = document.getElementById('zone-filter');
+                zones.forEach(zone => {
+                    const option = document.createElement('option');
+                    option.value = zone.zone_id;
+                    option.textContent = zone.zone_name;
+                    zoneFilter.appendChild(option);
+                });
+
+            } catch (err) {
+                showNotification('Ошибка загрузки каталога', 'error');
+            }
+        }
+
+        function filterCatalog() {
+            const zoneId = document.getElementById('zone-filter').value;
+
+            // Filter tariffs
+            if (zoneId !== 'all') {
+                const filteredTariffs = tariffs.filter(t => t.zone_id == zoneId);
+                renderTariffCards(filteredTariffs);
+            } else {
+                renderTariffs();
+            }
+
+            // Filter computers
+            if (zoneId !== 'all') {
+                const filteredComputers = computers.filter(c => c.zone_id == zoneId);
+                renderComputerCards(filteredComputers);
+            } else {
+                renderComputers();
+            }
+        }
+
+        // Rendering functions
+        function renderTariffs() {
+            renderTariffCards(tariffs);
+        }
+
+        function renderTariffCards(tariffsToRender) {
+            const container = document.getElementById('tariff-cards');
+            container.innerHTML = tariffsToRender.map(t => `
+                <div class="card">
+                    <h3>⏱️ ${t.tariff_name}</h3>
+                    <p>💰 Цена: <span class="price">${t.price} ₽</span></p>
+                    <p>📍 Зона: ${t.zone_name}</p>
+                    <button class="card-btn btn-add" onclick="addToCart('tariff', ${t.tariff_id}, ${t.price})">
+                        Выбрать тариф
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderComputers() {
+            renderComputerCards(computers);
+        }
+
+        function renderComputerCards(computersToRender) {
+            const container = document.getElementById('computer-cards');
+            container.innerHTML = computersToRender.map(c => `
+                <div class="card">
+                    <h3>🖥️ Компьютер #${c.computer_number}</h3>
+                    <p>📍 Зона: ${c.zone_name}</p>
+                    <p>💾 RAM: ${c.ram}GB</p>
+                    <p>🎮 GPU: ${c.graphics_card}</p>
+                    <button class="card-btn btn-select" onclick="addToCart('computer', ${c.computer_id}, 0)">
+                        Выбрать ПК
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderServices() {
+            renderServiceCards(services);
+        }
+
+        function renderServiceCards(servicesToRender) {
+            const container = document.getElementById('service-cards');
+            container.innerHTML = servicesToRender.map(s => `
+                <div class="card">
+                    <h3>${s.category === 'напитки' ? '🥤' : '🍔'} ${s.service_name}</h3>
+                    <p class="price">${s.price} ₽</p>
+                    <p style="color: #4cc9f0; font-size: 12px;">${s.category}</p>
+                    <button class="card-btn btn-add" onclick="showQuantityDialog('service', ${s.service_id}, ${s.price})">
+                        Добавить
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Cart functions
+        function addToCart(type, id, price) {
+            // For computer, user needs to select tariff first
+            if (type === 'computer') {
+                if (tariffs.length === 0) {
+                    showNotification('Сначала выберите тариф', 'error');
+                    return;
+                }
+                showNotification('Сначала выберите тариф для этого ПК', 'error');
+                return;
+            }
+
+            // Check if already in cart
+            if (cart.find(item => item.id === id && item.type === type)) {
+                showNotification('Этот элемент уже в корзине', 'error');
+                return;
+            }
+
+            cart.push({ type, id, price, quantity: 1 });
+            updateCart();
+            showNotification('Добавлено в корзину', 'success');
+        }
+
+        function showQuantityDialog(type, id, price) {
+            const qty = prompt('Введите количество:', '1');
+            if (qty && !isNaN(qty) && parseInt(qty) > 0) {
+                if (cart.find(item => item.id === id && item.type === type)) {
+                    showNotification('Этот элемент уже в корзине', 'error');
+                    return;
+                }
+                cart.push({ type, id, price, quantity: parseInt(qty) });
+                updateCart();
+                showNotification('Добавлено в корзину', 'success');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #a0a0a0; padding: 40px;">Ваша корзина пуста</p>';
+                document.getElementById('cart-total-price').textContent = '0 ₽';
+                return;
+            }
+
+            let totalPrice = 0;
+            container.innerHTML = cart.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.type === 'tariff' ? 'Тариф' : item.type === 'computer' ? 'ПК' : 'Услуга'} ID: ${item.id}</h4>
+                            <p>${item.price} ₽ × ${item.quantity} = ${itemTotal} ₽</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="cart-item-price">${itemTotal} ₽</span>
+                            <button onclick="removeFromCart(${index})" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total-price').textContent = `${totalPrice} ₽`;
+        }
+
+        // Checkout
+        async function checkoutBooking() {
+            if (cart.length === 0) {
+                showNotification('Корзина пуста!', 'error');
+                return;
+            }
+
+            if (!currentUser) {
+                showNotification('Требуется авторизация', 'error');
+                return;
+            }
+
+            // Get selected tariff and computer from cart
+            const tariffItem = cart.find(item => item.type === 'tariff');
+            const computerItem = cart.find(item => item.type === 'computer');
+
+            if (!tariffItem) {
+                showNotification('Выберите тариф!', 'error');
+                return;
+            }
+
+            // For computer booking, need computer selection
+            if (!computerItem) {
+                showNotification('Выберите компьютер!', 'error');
+                return;
+            }
+
+            // Services from cart
+            const services = cart.filter(item => item.type === 'service');
+
+            const bookingData = {
+                clientId: currentUser.id,
+                computerId: computerItem.id,
+                tariffId: tariffItem.id,
+                adminId: currentUser.id, // Client is their own admin in demo
+                startTime: new Date().toISOString(),
+                services: services.map(s => ({
+                    serviceId: s.id,
+                    quantity: s.quantity,
+                    price: s.price
+                }))
+            };
+
+            try {
+                const response = await fetch('/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    showNotification(data.error || 'Ошибка создания бронирования', 'error');
+                    return;
+                }
+
+                showNotification(`Бронирование #${data.bookingId} создано!`, 'success');
+                cart = [];
+                updateCart();
+
+            } catch (err) {
+                showNotification('Ошибка подключения к серверу', 'error');
+            }
+        }
+
+        // Admin functions
+        async function loadBookings() {
+            try {
+                const response = await fetch('/api/bookings');
+                const data = await response.json();
+                bookings = data.data;
+
+                const tbody = document.getElementById('bookings-table-body');
+                tbody.innerHTML = bookings.map(b => `
+                    <tr>
+                        <td>${b.booking_id}</td>
+                        <td>${b.client_name}</td>
+                        <td>${b.computer_number}</td>
+                        <td>${b.tariff_name}</td>
+                        <td>${new Date(b.start_time).toLocaleString('ru-RU')}</td>
+                        <td>${b.total_price} ₽</td>
+                        <td><span class="status-${b.status.toLowerCase()}">${b.status}</span></td>
+                        <td>
+                            <select onchange="updateBookingStatus(${b.booking_id}, this.value)" style="padding: 5px; border-radius: 4px;">
+                                <option value="Ожидает" ${b.status === 'Ожидает' ? 'selected' : ''}>Ожидает</option>
+                                <option value="Активна" ${b.status === 'Активна' ? 'selected' : ''}>Активна</option>
+                                <option value="Завершена" ${b.status === 'Завершена' ? 'selected' : ''}>Завершена</option>
+                                <option value="Отменена" ${b.status === 'Отменена' ? 'selected' : ''}>Отменена</option>
+                            </select>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                showNotification('Ошибка загрузки бронирований', 'error');
+            }
+        }
+
+        async function updateBookingStatus(bookingId, status) {
+            try {
+                const response = await fetch(`/api/bookings/${bookingId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showNotification('Статус обновлен', 'success');
+                    loadBookings();
+                } else {
+                    showNotification(data.error, 'error');
+                }
+            } catch (err) {
+                showNotification('Ошибка обновления статуса', 'error');
+            }
+        }
+
+        async function addService() {
+            const name = document.getElementById('new-service-name').value.trim();
+            const price = parseFloat(document.getElementById('new-service-price').value);
+            const category = document.getElementById('new-service-category').value;
+
+            if (!name || !price || price <= 0) {
+                showNotification('Введите корректное название и цену (>0)', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/services', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ serviceName: name, price, category })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showNotification('Услуга добавлена', 'success');
+                    document.getElementById('new-service-name').value = '';
+                    document.getElementById('new-service-price').value = '';
+                    services.push(data.data);
+                    renderServices();
+                } else {
+                    showNotification(data.error, 'error');
+                }
+            } catch (err) {
+                showNotification('Ошибка добавления услуги', 'error');
+            }
+        }
+
+        async function addTariff() {
+            const name = document.getElementById('new-tariff-name').value.trim();
+            const duration = parseInt(document.getElementById('new-tariff-duration').value);
+            const price = parseFloat(document.getElementById('new-tariff-price').value);
+            const zoneId = parseInt(document.getElementById('new-tariff-zone').value);
+
+            if (!name || !duration || duration <= 0 || !price || price <= 0 || !zoneId) {
+                showNotification('Заполните все поля корректно', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/tariffs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tariffName: name, durationMinutes: duration, price, zoneId })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showNotification('Тариф добавлен', 'success');
+                    document.getElementById('new-tariff-name').value = '';
+                    document.getElementById('new-tariff-duration').value = '';
+                    document.getElementById('new-tariff-price').value = '';
+                    tariffs.push(data.data);
+                    renderTariffs();
+                } else {
+                    showNotification(data.error, 'error');
+                }
+            } catch (err) {
+                showNotification('Ошибка добавления тарифа', 'error');
+            }
+        }
+
+        // Populate zone select for new tariff
+        document.addEventListener('DOMContentLoaded', () => {
+            const zoneSelect = document.getElementById('new-tariff-zone');
+            zones.forEach(zone => {
+                const option = document.createElement('option');
+                option.value = zone.zone_id;
+                option.textContent = zone.zone_name;
+                zoneSelect.appendChild(option);
+            });
+        });
+    </script>
+</body>
+</html>
